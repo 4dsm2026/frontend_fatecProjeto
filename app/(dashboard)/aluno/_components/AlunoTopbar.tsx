@@ -6,6 +6,7 @@ import { Bell, Loader2, Moon, Sun, User } from "lucide-react";
 import { apiFetch } from "../../../../utils/api";
 import { getCurrentUser } from "../../../../utils/current-user";
 import { cx } from "../../../../utils/cx";
+import { textoBadgeNaoLidas } from "../../../../utils/notificacoes";
 
 type Props = {
   notificationsHref?: string;
@@ -13,13 +14,6 @@ type Props = {
   greetingFallback?: string;
   pollMs?: number;
 };
-
-function formatarBadge(unread: number | null): string {
-  if (unread === null) return "";
-  if (unread > 99) return "99+";
-  if (unread > 0) return String(unread);
-  return "";
-}
 
 export default function AlunoTopbar({
   notificationsHref = "/aluno/notificacoes",
@@ -101,7 +95,7 @@ export default function AlunoTopbar({
     return () => window.removeEventListener("notificacoes-lidas", handler);
   }, [fetchUnread]);
 
-  const badgeText = formatarBadge(unread);
+  const badgeText = textoBadgeNaoLidas(unread);
   const hasUnread = !loadingUnread && !!unread && unread > 0;
 
   return (
@@ -148,7 +142,7 @@ export default function AlunoTopbar({
               <Loader2 className="size-3 animate-spin" />
             </span>
           )}
-          {!loadingUnread && hasUnread && (
+          {hasUnread && (
             <span className="absolute -top-1 -right-1 min-w-4 h-4 rounded-full bg-red-500 text-white text-[10px] grid place-items-center px-1">
               {badgeText}
             </span>

@@ -1,18 +1,18 @@
 import { describe, it, expect } from "vitest";
-import { isEmailValido } from "../utils/email";
+import { isEmailAddress } from "../utils/email";
 
 // Regra anterior (login e primeiro acesso). Mantida aqui só para provar equivalência.
 // eslint-disable-next-line sonarjs/super-linear-regex -- é a regex antiga, mantida só para comparar com o helper novo
 const REGEX_ANTIGA = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-describe("isEmailValido", () => {
+describe("isEmailAddress", () => {
   it.each([
     "joao@fatec.sp.gov.br",
     "a@b.c",
     "nome.sobrenome+tag@dominio.com",
     "a@b..c", // a regra antiga aceitava; mantemos
   ])("aceita %s", (email) => {
-    expect(isEmailValido(email)).toBe(true);
+    expect(isEmailAddress(email)).toBe(true);
   });
 
   it.each([
@@ -30,7 +30,7 @@ describe("isEmailValido", () => {
     "joao@dominio.com ",
     "a@b@c.com",
   ])("recusa %j", (email) => {
-    expect(isEmailValido(email)).toBe(false);
+    expect(isEmailAddress(email)).toBe(false);
   });
 
   it("dá o mesmo resultado que a regex antiga em milhares de combinações", () => {
@@ -41,9 +41,9 @@ describe("isEmailValido", () => {
         for (const p3 of pedacos) {
           for (const p4 of pedacos) {
             const entrada = `${p1}@${p2}${p3}${p4}`;
-            expect(isEmailValido(entrada), JSON.stringify(entrada)).toBe(REGEX_ANTIGA.test(entrada));
+            expect(isEmailAddress(entrada), JSON.stringify(entrada)).toBe(REGEX_ANTIGA.test(entrada));
             const semArroba = `${p1}${p2}${p3}${p4}`;
-            expect(isEmailValido(semArroba), JSON.stringify(semArroba)).toBe(REGEX_ANTIGA.test(semArroba));
+            expect(isEmailAddress(semArroba), JSON.stringify(semArroba)).toBe(REGEX_ANTIGA.test(semArroba));
             comparados += 2;
           }
         }
@@ -54,8 +54,8 @@ describe("isEmailValido", () => {
 
   it("não trava com entrada enorme e maliciosa (tempo linear)", () => {
     const inicio = Date.now();
-    isEmailValido("a@" + ".".repeat(200_000) + " ");
-    isEmailValido("a".repeat(200_000) + "@" + "a".repeat(200_000));
+    isEmailAddress("a@" + ".".repeat(200_000) + " ");
+    isEmailAddress("a".repeat(200_000) + "@" + "a".repeat(200_000));
     expect(Date.now() - inicio).toBeLessThan(500);
   });
 });

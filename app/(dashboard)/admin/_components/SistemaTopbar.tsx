@@ -6,6 +6,7 @@ import { Bell, Loader2, Moon, Sun } from "lucide-react";
 import { apiFetch } from "../../../../utils/api";
 import { getCurrentUser } from "../../../../utils/current-user";
 import { cx } from "../../../../utils/cx";
+import { textoBadgeNaoLidas } from "../../../../utils/notificacoes";
 
 type Props = {
   notificationsHref?: string;
@@ -19,13 +20,6 @@ function getInitialTheme(): "light" | "dark" {
 
 function applyThemeClass(theme: "light" | "dark") {
   document.documentElement.classList.toggle("dark", theme === "dark");
-}
-
-function getBadgeText(unread: number | null) {
-  if (unread === null) return "";
-  if (unread > 99) return "99+";
-  if (unread > 0) return String(unread);
-  return "";
 }
 
 function UserHeading({
@@ -210,7 +204,7 @@ export default function SistemaTopbar({
           href={notificationsHref}
           unread={unread}
           loadingUnread={loadingUnread}
-          badgeText={getBadgeText(unread)}
+          badgeText={textoBadgeNaoLidas(unread)}
         />
       </div>
     </div>
